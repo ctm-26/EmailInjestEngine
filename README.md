@@ -1,54 +1,26 @@
-# EmailInjestEngine
+# Inbox Kernel
 
-A clean SwiftUI + SwiftData starter app for an email intelligence layer.
+A design for a local SwiftUI app that would turn incoming messages into records people can review.
 
-The goal is to turn inbox messages into structured local records:
+**Status — concept.** This repository contains design notes and a publishing script. It has no Xcode project, mock provider or live inbox connection.
 
-- contact and company timelines
-- receipts for a finance review queue
-- active deals and coupon codes
-- account/security notices
-- medical/doctor message summaries that require review
+## First milestone
 
-> Note: The repo name uses `Injest` because that is the repository name provided. Internally, the app uses the concept name **Inbox Kernel**.
+Use sample messages to test a single workflow. Classify a receipt, match the sender to a company and put the result in a review queue. Keep the source message ID with every proposed record.
 
-## Current status
-
-This is an MVP framework. It does **not** connect to Gmail yet. It includes a mock provider that simulates incoming emails and writes structured records into SwiftData.
-
-## Architecture
+## Proposed pipeline
 
 ```text
-InboundEmail
-   ↓
-EmailProvider
-   ↓
-EmailIngestionEngine
-   ↓
-EmailClassifier
-   ↓
-EntityResolver
-   ↓
-SwiftData records
-   ↓
-Dashboard / Entity Timeline / Review Queue
+InboundEmail → EmailProvider → EmailIngestionEngine
+  → EmailClassifier → EntityResolver → SwiftData → Review Queue
 ```
 
-## How to run
+## Possible uses
 
-1. Open `EmailInjestEngine.xcodeproj` in Xcode.
-2. Select an iPhone simulator.
-3. Build and run.
-4. Open **Ingest Demo**.
-5. Tap **Run Mock Ingest**.
-6. Check **Dashboard**, **Entities**, and **Review Queue**.
+- Build contact and company timelines.
+- Flag receipts, offers, coupon codes and account notices.
+- Surface messages from care providers for personal review without interpreting medical information.
 
-## Safety defaults
+## Design constraints
 
-The app begins as local-first and review-first:
-
-- no auto-delete
-- no auto-send
-- no automatic finance ledger posting
-- no medical interpretation beyond cautious summarization
-- every extracted record keeps a source message ID
+Keep records local. Require review before any ledger entry. Never send or delete messages automatically.
